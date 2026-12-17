@@ -1,0 +1,24 @@
+plugins {
+    id 'application'
+}
+
+application {
+    mainClass = 'campus.dungeon.Dungeon'
+}
+
+tasks.named('run', JavaExec) {
+    standardInput = System.in
+}
+
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 11
+}
+
+tasks.named('jar', Jar) {
+    archiveFileName = 'castle-of-seals.jar'
+    manifest {
+        attributes 'Main-Class': application.mainClass.get()
+    }
+}
